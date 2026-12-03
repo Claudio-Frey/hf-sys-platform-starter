@@ -22,7 +22,7 @@ def index():
 </head>
 <body>
   <div class="card">
-    <h1>Cloud Platform Engineering – Service aktiv</h1>
+    <h1>Cloud Platform Engineering- Claudio Frey – Service aktiv</h1>
     <p>Dieser Container läuft als isolierter Prozess auf Port <code>8080</code>.</p>
     <ul>
       <li><strong>Container-Hostname:</strong> <code>{hostname}</code></li>
