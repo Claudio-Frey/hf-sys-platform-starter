@@ -1,5 +1,3 @@
-# ACHTUNG: Diese Pipeline-Datei enthält 3 bewusste Architektur-/Security-Mängel!
-# Auftrag Sprint 3: Findet und behebt alle 3 Mängel.
 
 name: Build and Deploy to Azure Container Apps
 
@@ -7,7 +5,6 @@ on:
   push:
     branches: [main]
 
-# FEHLER-KANDIDAT 1: Reichen diese Berechtigungen für OIDC-Login bei Entra ID?
 permissions:
   contents: read
 
@@ -24,7 +21,10 @@ jobs:
           pytest
 
   deploy:
-    # FEHLER-KANDIDAT 2: Was passiert hier, wenn oben 'pytest' fehlschlägt?
+    needs: test
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,8 +38,7 @@ jobs:
 
       - name: Build, Push and Deploy
         run: |
-          # FEHLER-KANDIDAT 3: Warum ist ':latest' im Produktionsbetrieb problematisch?
-          IMG=${{ vars.ACR_NAME }}.azurecr.io/app:latest
+          IMG=${{ vars.ACR_NAME }}.azurecr.io/app:${{ github.sha }}
           az acr login -n ${{ vars.ACR_NAME }}
           docker build -t $IMG .
           docker push $IMG
